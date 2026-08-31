@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>The Fallen Reapers — A Chapter Book</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 16mm 18mm 16mm;
+  }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #f4ebe3;
+    color: #1c1410;
+    font-family: "Noto Serif", "Times New Roman", serif;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  .page-break { break-before: page; page-break-before: always; }
+  .quote-leaf {
+    min-height: 240mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 20mm 18mm;
+  }
+  .quote-leaf h1 {
+    border: 0;
+    font-size: 28pt;
+    margin: 8px 0 16px;
+  }
+  .quote-leaf p {
+    font-size: 13pt;
+    font-style: italic;
+    max-width: 140mm;
+    margin: 0 auto 12px;
+  }
+  h1, h2, h3, h4 {
+    font-family: Inter, "Noto Sans Display", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #5c2a22;
+  }
+  h1 {
+    font-size: 22pt;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    border-bottom: 3px solid #c46b52;
+    padding-bottom: 8px;
+  }
+  h2 {
+    font-size: 14pt;
+    text-transform: uppercase;
+    margin: 22px 0 8px;
+    color: #8a3d3a;
+  }
+  h3 {
+    font-size: 12pt;
+    margin: 16px 0 6px;
+    color: #6e332c;
+  }
+  p { margin: 0 0 9px; }
+  ul, ol { margin: 0 0 10px 1.2em; padding: 0; }
+  li { margin-bottom: 4px; }
+  strong { color: #3a1c16; }
+  .muted { color: #5a463c; font-size: 9.5pt; }
+  .kicker {
+    font-family: Inter, sans-serif;
+    font-size: 9pt;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #c46b52;
+    margin: 0 0 6px;
+  }
+
+  .cover {
+    min-height: 297mm;
+    background: linear-gradient(180deg, #3a1a16 0%, #6e332c 42%, #c46b52 78%, #f0d2c4 100%);
+    color: #f7f1ea;
+    padding: 28mm 18mm 22mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover h1 {
+    color: #fff;
+    border: 0;
+    font-size: 36pt;
+    line-height: 1.05;
+    margin: 8px 0 12px;
+    text-shadow: 0 2px 0 #2a100c;
+  }
+  .cover .sub {
+    font-size: 14pt;
+    font-style: italic;
+    max-width: 140mm;
+  }
+  .cover .meta {
+    font-family: Inter, sans-serif;
+    font-size: 9.5pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .badge {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.55);
+    padding: 6px 12px;
+    font-family: Inter, sans-serif;
+    font-size: 8.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .panel {
+    background: #fff8f3;
+    border: 1px solid #e0c4b4;
+    border-left: 6px solid #c46b52;
+    padding: 10px 12px;
+    margin: 12px 0 14px;
+  }
+  .panel.dark {
+    background: #3a1a16;
+    color: #f7f1ea;
+    border-left-color: #f0d2c4;
+    break-inside: avoid;
+  }
+  .panel.dark strong, .panel.dark h3 { color: #f0d2c4; }
+  .panel h3 { margin-top: 0; }
+  .say {
+    background: #fff;
+    border: 2px solid #c46b52;
+    padding: 12px 14px;
+    margin: 12px 0 16px;
+    font-size: 10.5pt;
+  }
+  .say h3 { margin-top: 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px;
+    font-size: 9.5pt;
+    font-family: Inter, sans-serif;
+    break-inside: auto;
+  }
+  tr { break-inside: avoid; }
+  th, td {
+    border: 1px solid #d9c0b2;
+    padding: 6px 8px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #6e332c;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 8.5pt;
+  }
+  tr:nth-child(even) td { background: #f8ebe4; }
+
+  .toc a { color: #5c2a22; text-decoration: none; }
+  .toc li { margin-bottom: 6px; }
+
+  .statgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+    margin: 10px 0 14px;
+    font-family: Inter, sans-serif;
+    font-size: 10pt;
+  }
+  .statgrid div {
+    background: #fff8f3;
+    border-bottom: 1px solid #e0c4b4;
+    padding: 6px 8px;
+  }
+  .statgrid span {
+    display: block;
+    font-size: 8pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #c46b52;
+  }
+
+  .footer-note {
+    margin-top: 18px;
+    font-size: 8.5pt;
+    color: #6a564c;
+    font-family: Inter, sans-serif;
+  }
+  .small { font-size: 9.5pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <div class="badge">Unofficial fan supplement</div>
+    <p class="kicker" style="color:#f0d2c4;margin-top:18px;">Adeptus Astartes · Dark Angels successor</p>
+    <h1>The Fallen<br>Reapers</h1>
+    <p class="sub">A chapter legend, heraldry, and tabletop primer for an elite force of salmon-and-white Terminators and scythe-bearing jump veterans.</p>
+  </div>
+  <div>
+    <p class="meta">Inner Circle Task Force · 1000 points and beyond</p>
+    <p class="meta">The Pale Circle · The First Cut · The Silent Concord</p>
+    <p class="meta" style="margin-top:10px;">Warhammer 40,000 hobby document</p>
+  </div>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Before you play</p>
+  <h1>How to use this book</h1>
+  <p>This book is for you and anyone sitting across the table. It tells the story of the Fallen Reapers, how they look, how they are organised, and how to put a legal army on the table as a <strong>Dark Angels successor chapter</strong>.</p>
+  <div class="panel">
+    <h3>This is not an official Games Workshop product</h3>
+    <p class="small">Warhammer 40,000, Space Marines, Dark Angels, Grey Knights, and all associated names, rules, and imagery are copyright Games Workshop. This is unofficial fan fiction and a hobby play-aid. It does not reproduce full official datasheets. <strong>The current Codex, Faction Pack, Munitorum Field Manual, and official app always win</strong> if anything here disagrees. Points and exact wording change with balance updates.</p>
+  </div>
+  <p>When you play, you are not inventing a new faction. You are using:</p>
+  <ul>
+    <li><strong>Army Faction:</strong> Adeptus Astartes — Dark Angels (successor chapter of your own invention, which the Dark Angels rules explicitly allow).</li>
+    <li><strong>Detachment:</strong> Inner Circle Task Force (the Deathwing / First Company detachment).</li>
+    <li><strong>Models:</strong> salmon armour, white accents, scythes on jump veterans. The list uses legal weapon names.</li>
+  </ul>
+  <p>Read <strong>Chapter 6</strong> out loud at the start of a game. That is the whole “what I need to tell my opponent” speech.</p>
+  <p>Take this PDF, your official app list, your dice, and your models. That is everything you need.</p>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Contents</p>
+  <h1>The book</h1>
+  <ol class="toc">
+    <li>How to use this book</li>
+    <li>Chapter at a glance</li>
+    <li>The legend of the Fallen Reapers</li>
+    <li>Sons of the Lion, debtors of Titan</li>
+    <li>Organisation of the harvest</li>
+    <li>Heraldry, colours, and the scythe</li>
+    <li><strong>What to tell players</strong> (the table speech)</li>
+    <li>Everything you need to play</li>
+    <li>The competitive extra: the Vow of the Harvest</li>
+    <li>The legal Grey Knights extra: the Silent Concord</li>
+    <li>The 1000-point harvest</li>
+    <li>Unit by unit</li>
+    <li>Turn-by-turn battle plan</li>
+    <li>Shopping, building, painting</li>
+    <li>Quick reference</li>
+  </ol>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter I</p>
+  <h1>Chapter at a glance</h1>
+  <div class="statgrid">
+    <div><span>Chapter</span> Fallen Reapers</div>
+    <div><span>Founding</span> Unknown — records sealed</div>
+    <div><span>Gene-seed</span> Dark Angels (Lion El’Jonson)</div>
+    <div><span>Allegiance</span> Imperium · Unforgiven</div>
+    <div><span>Homeworld</span> Aurel Primus</div>
+    <div><span>Fortress-monastery</span> The Pale Spire</div>
+    <div><span>Chapter Master</span> Grand Harvester Caelith Vorn</div>
+    <div><span>Battle cry</span> “The harvest is due!”</div>
+    <div><span>Colours</span> Salmon field, white metal and cloth</div>
+    <div><span>Chapter badge</span> White scythe on salmon, or black scythe on white</div>
+    <div><span>Strength</span> Under-strength elite chapter</div>
+    <div><span>Tabletop rules</span> Dark Angels successor</div>
+  </div>
+  <p>The Fallen Reapers are a secretive successor of the Dark Angels. They do not drown a battlefield in bodies. They send a handful of warriors in Terminator plate, and a handful more who fall from the sky with relic scythes. To the Imperium they are executioners and shock troops. To the Inner Circle they hunt the Fallen. To a silent brotherhood on Titan, they are a first cut against daemonic outbreak — never Grey Knights, never their equal, but bound to the same kind of duty.</p>
+  <div class="panel">
+    <h3>Three names you will use at the table</h3>
+    <ul>
+      <li><strong>The Pale Circle</strong> — Terminators. Inner Circle. They teleport. They hold the ground.</li>
+      <li><strong>The First Cut</strong> — Vanguard Veterans with jump packs. Every one carries a scythe. These are matching scythe veterans.</li>
+      <li><strong>The Silent Concord</strong> — the secret duty shared with the Grey Knights. Optional allied Grey Knight Terminators in some games.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter II</p>
+  <h1>The legend of the Fallen Reapers</h1>
+  <h2>The dawn on Aurel</h2>
+  <p>Aurel Primus is a world of coral stone, long harvest plains, and skies that burn salmon at first light. The chapter was raised there from Dark Angels gene-seed in a founding whose number is no longer spoken. For a time they were only another Unforgiven blade: black secrets, white bone for the First Company, a hunt that never ended.</p>
+  <p>That hunt brought them to their own home.</p>
+  <p>A Fallen sorcerer — a brother who had once worn the same gene-seed — returned to Aurel and opened a wound in the world. Cults rose in the coral cities. The dead would not stay dead. The Reapers (they did not yet use that name) prosecuted the war as the Lion’s sons always had: in silence, with Terminators in the catacombs, with veterans dropped onto spires. They were too slow. The wound widened.</p>
+  <p>Then silver arrived.</p>
+  <p>A Grey Knights strike force of the Brotherhood of the Closed Gate translated into high orbit without request and without apology. They did not come to save Aurel. They came to decide whether Aurel still belonged to the Emperor. For eight days the two brotherhoods fought the same enemy without speaking. On the ninth, as the rift was forced shut, the sky over the Pale Spire went the colour of wounded light — salmon, white-edged, as if the world itself had been cut.</p>
+  <p>The Grey Knights did not destroy the chapter. They bound it.</p>
+
+  <h2>Why they are called Fallen Reapers</h2>
+  <p>The name is a knife with three edges, and that is the point.</p>
+  <p><strong>To the Imperium</strong> they reap those who have fallen: traitors, xenos warlords, the last officers of a doomed rebellion. Their scythes are theatre and threat. Governors who see salmon armour in the sky already know the sentence.</p>
+  <p><strong>To the Unforgiven</strong> they reap the Fallen. That is the true hunt. The Inner Circle of the Rock allowed the name because it hides the shame in plain speech. A Reaper can say “we hunt the fallen” in any Imperial court and never lie, and never tell the truth.</p>
+  <p><strong>To the Grey Knights</strong> they reap that which has fallen from the human into the warp: the possessed, the half-damned, the cult that is one ritual away from a breach. They are not daemon-hunters of Titan. They are the cut that happens first, so that Titan does not have to spend a full brotherhood on every spark.</p>
+  <p>They paint their armour the colour of Aurel’s last dawn so that no brother forgets what delay costs. White is the Pale Circle, the colour of bone and of the silver that watched them and did not unmake them.</p>
+    <p>Their battle cry is simple, and it is a warning.</p>
+</section>
+
+<section class="page-break quote-leaf">
+  <p class="kicker">Battle cry</p>
+  <h1>The harvest is due</h1>
+  <p>If a Reaper has said it, someone on that field is already considered cut.</p>
+  <p>The Imperium hears a threat. The Inner Circle hears a hunt. Titan hears that the first cut has already been made.</p>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter III</p>
+  <h1>Sons of the Lion, debtors of Titan</h1>
+  <h2>What they inherited from the Dark Angels</h2>
+  <p>The Fallen Reapers are a Dark Angels successor in every way that matters on the table and in the lore you tell.</p>
+  <ul>
+    <li><strong>Gene-seed of the Lion.</strong> Stubborn, secretive, excellent in Terminator plate, trained to operate in small Inner Circle kill-forces.</li>
+    <li><strong>The Hunt.</strong> Their Inner Circle knows the story of Luther and the Fallen, or as much of it as a successor is allowed. Their Pale Circle is their Deathwing: veterans in Tactical Dreadnought Armour who teleport into the heart of a secret.</li>
+    <li><strong>Inner Circle war.</strong> They do not explain themselves. They vow a ground, take it, and leave no witnesses who should not have seen.</li>
+    <li><strong>Relic weapons from Caliban’s shadow.</strong> Power scythes were banned from general Imperial issue in the 34th millennium. The Reapers kept a cache of “reaping blades” and call them power weapons. The First Cut all carry matching blades. That is chapter doctrine, not a new datasheet.</li>
+  </ul>
+  <p>On the table this is why you use <strong>Dark Angels rules</strong>, the <strong>Inner Circle Task Force</strong>, Deathwing Knights, Deathwing Terminators, and Vanguard Veterans with jump packs. You are playing the First Company style of the Unforgiven, in your own colours.</p>
+  <p>Faithful successors do not field the named heroes of the Dark Angels themselves. Azrael, Belial, Ezekiel, and the Lion are not Fallen Reapers. Your characters use generic Dark Angels-legal datasheets: a Captain, a Librarian in Terminator armour, a Chaplain, and so on. You name them. The rules stay official.</p>
+
+  <h2>What they share with the Grey Knights — in duty, not in faction</h2>
+  <p>The Fallen Reapers are <strong>not</strong> Grey Knights. They do not wear aegis armour as a chapter. They do not have the Emperor’s gift as a whole brotherhood. They cannot take a Grey Knights detachment as their army. If you tell a player “I am Grey Knights,” you are telling the wrong story and using the wrong rules.</p>
+  <p>What they share is <strong>duty</strong>.</p>
+  <p>After Aurel, the Brotherhood of the Closed Gate and the Inner Circle of the Pale Spire swore the Silent Concord:</p>
+  <ol>
+    <li>The Reapers may hunt the Fallen, including those who have touched the warp, provided the hunt is finished in silence.</li>
+    <li>If a hunt becomes a true daemonic incursion, the Reapers send the signal and <strong>give the field</strong>. They do not pretend to be Titan.</li>
+    <li>A few Librarians of the Pale Circle are taught the first, most austere warding-cants — enough to know the difference between a possessed Fallen and a full breach. They are not Grey Knights. They are witnesses.</li>
+    <li>On rare battlefields, a Grey Knights Terminator squad may arrive as a reminder and a blade. In the game, that is the <strong>Assigned Agents</strong> rule, not a second army.</li>
+  </ol>
+  <p>That is why your salmon-and-white Terminators can stand beside silver ones in a narrative game without the story breaking, and why a competitive 1000-point list can stay pure Dark Angels most of the time.</p>
+  <div class="panel">
+    <h3>The important sentence</h3>
+    <p style="margin:0;">Grey Knights are the chapter’s <em>duty-kin</em>. Dark Angels are the chapter’s <em>blood and rules</em>. You play Dark Angels. You may, if the battle size allows, bring a single Grey Knights Terminator unit as Imperial Agents. You never mix two Space Marine chapters as your army faction.</p>
+  </div>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter IV</p>
+  <h1>Organisation of the harvest</h1>
+  <h2>A small chapter</h2>
+  <p>The Fallen Reapers never recovered full Codex strength after Aurel. That is a gift on the table: you were always meant to play the elite few. Companies exist on paper. In the field they deploy as harvests — mixed Inner Circle forces of Terminators, jump veterans, and a single heavy walker or lander.</p>
+  <h3>The Pale Circle</h3>
+  <p>Their Deathwing. Terminators who know the true name of the hunt. Bone is replaced by white cloth and white metal on salmon plate. Deathwing Knights are the inner brotherhood: slow, almost unkillable, armed for the centre of the board. Deathwing Terminator squads bring storm bolters and heavy weapons so the harvest is not only a melee.</p>
+  <h3>The First Cut</h3>
+  <p>Jump pack veterans. Every warrior carries a matching relic scythe. They are the public face of the chapter and the private executioners of anyone who must die before a secret spreads. On the datasheet they are <strong>Vanguard Veterans with Jump Packs</strong>. In Dark Angels armies this unit gains the <strong>Deathwing</strong> keyword, which is why they work with the Inner Circle detachment instead of being a random add-on.</p>
+  <h3>The Pale Spire</h3>
+  <p>Fortress-monastery on Aurel’s moon. Teleportaria older than the chapter’s own records. A sealed well in the lowest vault is said to still taste of the Closed Gate’s wards. Reapers do not discuss it.</p>
+  <h3>Command</h3>
+  <ul>
+    <li><strong>Grand Harvester Caelith Vorn</strong> — Chapter Master. Use a Captain in Terminator armour if he takes the field in plate, or stay off the 1000-point list and let a Captain of the First Cut lead.</li>
+    <li><strong>Harvester-Captain Morvain</strong> — commands the First Cut. Captain with Jump Pack. Relic scythe (power weapon).</li>
+    <li><strong>Codicier Seraphel</strong> — Librarian in Terminator armour. Concord-trained witness. The closest the chapter comes to a Grey Knight without pretending to be one.</li>
+  </ul>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter V</p>
+  <h1>Heraldry, colours, and the scythe</h1>
+  <h2>The scheme</h2>
+  <table>
+    <tr><th>Area</th><th>Colour</th><th>Notes</th></tr>
+    <tr><td>Armour</td><td>Salmon (dusty coral, not neon pink)</td><td>The dawn of Aurel. Shade with reddish brown, not black.</td></tr>
+    <tr><td>Pauldrons, robes, tabards</td><td>White</td><td>Deathwing Knights already have robes — paint them white.</td></tr>
+    <tr><td>Jump packs</td><td>White with salmon rims</td><td>Reads as wings when they drop in.</td></tr>
+    <tr><td>Scythe blades</td><td>White / pale steel, darker haft</td><td>Every First Cut model matches.</td></tr>
+    <tr><td>Trim</td><td>White, or pale gold if you want them richer</td><td>White is cleaner on salmon.</td></tr>
+    <tr><td>Lenses</td><td>Ice blue or pale green</td><td>Red fights the armour.</td></tr>
+    <tr><td>Wax seals / leather</td><td>Deep red, bone, dark brown</td><td>Stops the model looking flat.</td></tr>
+  </table>
+  <h2>The scythes — lore and legality</h2>
+  <p>There is no current loyalist Space Marine datasheet called “power scythe.” Death Guard manreapers and Necron warscythes are the wrong armies. Do not use those rules.</p>
+  <p>The Reapers’ blades are relic power weapons kept after the Munitorum banned power scythes from general issue. On the table:</p>
+  <table>
+    <tr><th>Miniature</th><th>What you model</th><th>What you write on the list</th></tr>
+    <tr><td>First Cut veterans</td><td>Matching scythes, all squad</td><td>Vanguard Veteran weapons / power weapons</td></tr>
+    <tr><td>Harvester-Captain</td><td>Relic scythe</td><td>Power weapon (or the Captain’s listed melee option)</td></tr>
+    <tr><td>Pale Circle Terminators</td><td>Storm bolters, fists, Knight maces — scythes optional</td><td>Whatever the Deathwing datasheet actually has</td></tr>
+  </table>
+  <p>Tell your opponent once: <em>“The jump veterans’ scythes are their veteran melee weapons.”</em> That is enough for almost every table. In a strict tournament, the models still have jump packs, pistols, and a two-handed melee weapon. The silhouette matches.</p>
+  <p>Do not kitbash Deathshroud Terminator scythes onto these models if you can help it. They read as Death Guard. Age of Sigmar reaper bits, Grey Knight halberds reshaped, or purpose-made power-scythe arms all look Imperial.</p>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter VI · Read this at the table</p>
+  <h1>What to tell players</h1>
+  <p>You can read this block as written. It is the whole briefing.</p>
+  <div class="say">
+    <h3>The speech (about 45 seconds)</h3>
+    <p>“This is a custom Dark Angels successor called the Fallen Reapers. I am using Dark Angels rules and the Inner Circle Task Force detachment. I am not playing Grey Knights as my army.”</p>
+    <p>“The salmon-and-white Terminators are Deathwing Knights and Deathwing Terminators. The jump troops with scythes are Vanguard Veterans with jump packs. The scythes are just their legal melee weapons — same profile as on the datasheet, different model.”</p>
+    <p>“My detachment rule is Vowed Target: at the start of my Movement phase I pick objective markers as vowed. My Deathwing infantry, which includes those jump veterans in a Dark Angels army, get +1 to wound against enemies on those objectives.”</p>
+    <p>“I have Oath of Moment like other Marines: one enemy unit a turn, re-roll hits against it.”</p>
+    <p>“If I have a silver Grey Knights Terminator squad, they are Imperial Agents — Assigned Agents — not a second chapter. Happy to show the app list.”</p>
+  </div>
+  <h2>What you do not say</h2>
+  <ul>
+    <li>Do not say they have a unique homemade special rule. They do not.</li>
+    <li>Do not say the scythes have extra attacks because they are scythes. They do not.</li>
+    <li>Do not say they are Grey Knights with Dark Angels units mixed as one faction. That is illegal.</li>
+    <li>Do not use named Dark Angels epic heroes (Azrael, Belial, the Lion) if you are presenting a successor. Use generic datasheets with your names.</li>
+  </ul>
+  <h2>Sportsmanship extras that make games smoother</h2>
+  <ul>
+    <li>Bring a printed or app army list with official unit names and points.</li>
+    <li>Put a small note on the First Cut tray: “Vanguard Vets — scythes = veteran weapons.”</li>
+    <li>When you vow objectives, say it out loud every turn: “These two objectives are vowed.”</li>
+    <li>When you use a stratagem, use the official name (Armour of Contempt, Relic Teleportarium, and so on).</li>
+  </ul>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter VII</p>
+  <h1>Everything you need to play</h1>
+  <p>This chapter is a player’s checklist, not a replacement Codex. Confirm every number in the official app on the day you play.</p>
+  <h2>What to bring</h2>
+  <ul>
+    <li>Your models, based, with jump packs and Terminator plate clearly readable.</li>
+    <li>This book (for story and the opponent speech).</li>
+    <li>An army list from the official 40k app, New Recruit, or equivalent, using <strong>Dark Angels</strong> and <strong>Inner Circle Task Force</strong>.</li>
+    <li>Dice, measuring tools, tokens for Oath of Moment and Vowed objectives (a salmon token and a white token work thematically).</li>
+    <li>The current Core Rules (free from Warhammer Community) and your mission pack (Leviathan, Pariah Nexus, the current matched-play pack, or whatever your store uses).</li>
+  </ul>
+  <h2>Army construction (matched play)</h2>
+  <ol>
+    <li>Choose battle size. <strong>1000 points is Incursion.</strong></li>
+    <li>Select Army Faction: <strong>Adeptus Astartes, Dark Angels</strong>.</li>
+    <li>Select Detachment: <strong>Inner Circle Task Force</strong>.</li>
+    <li>Include only Dark Angels / generic Adeptus Astartes units legal for that detachment. No Blood Angels, Space Wolves, or other chapter units.</li>
+    <li>You may include Imperial Agents if you use Assigned Agents (see Chapter IX).</li>
+    <li>Choose a Warlord (a Character). Give at most one Enhancement to a legal <strong>Deathwing</strong> character, if you spend the points.</li>
+    <li>Your list must include the units you actually have modeled, with the weapons you have declared.</li>
+  </ol>
+  <h2>The two army rules you always have</h2>
+  <h3>1. Oath of Moment (Space Marines)</h3>
+  <p>At the start of your Command phase, pick one enemy unit. Until your next Command phase, that unit is your Oath target. Your models with this ability re-roll Hit rolls against it. (Dark Angels do not also get the extra +1 to wound that some “vanilla” Marine detachments get on Oath. Do not take it.)</p>
+  <h3>2. Chapter keywords (Dark Angels successors)</h3>
+  <p>Your Adeptus Astartes units are drawn from the Dark Angels chapter for rules purposes. That grants:</p>
+  <ul>
+    <li><strong>Deathwing</strong> to Terminator units, Vanguard Veterans with Jump Packs, Bladeguard, Sternguard, Land Raiders / Repulsors, and Dreadnoughts.</li>
+    <li><strong>Ravenwing</strong> to mounted units and flying vehicles (you are not leaning on this in the 1000-point harvest).</li>
+  </ul>
+  <p>This is the rules reason the First Cut (jump scythe veterans) count as Deathwing and benefit from Inner Circle stratagems and the vowed +1 to wound.</p>
+  <h3>Captain with Jump Pack</h3>
+  <p>A generic Captain with Jump Pack does <strong>not</strong> gain Deathwing by himself. He can still lead the First Cut. Inner Circle enhancements must go on a Deathwing model (Librarian in Terminator armour, Captain in Terminator armour, Chaplain in Terminator armour, and similar).</p>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter VIII · The extra you asked for</p>
+  <h1>The Vow of the Harvest</h1>
+  <p>This is the fitting, legal, competitive extra. It is not a homemade rule. It is the Inner Circle Task Force detachment rule, which the Reapers call the Vow of the Harvest in their own rites.</p>
+  <div class="panel dark">
+    <h3>Vowed Target (detachment rule)</h3>
+    <p>At the start of your Movement phase, choose one:</p>
+    <p><strong>Defensive Footing</strong> — pick one objective you already control. That is your vowed objective until your next Movement phase.</p>
+    <p><strong>Aggressive Push</strong> — pick one or more objectives you do not control. Each of those is a vowed objective.</p>
+    <p>Each time a <strong>Deathwing Infantry</strong> unit from your army attacks a unit that is within range of one or more of your vowed objectives, <strong>add 1 to the Wound roll</strong>.</p>
+    <p class="small">Always read the current card. If a FAQ changes range, timing, or who counts as Deathwing Infantry, the card wins.</p>
+  </div>
+  <p>Why it fits the Reapers: they do not spray fire across the whole board. They name the ground that must be reaped, then they cut whatever stands on it. Terminators and the First Cut both do this, because both are Deathwing infantry in this army.</p>
+  <p>Why it is competitive: Deathwing Knights and veteran melee weapons often sit at middling Strength. +1 to wound is how they crack vehicles, monsters, and other elites sitting on the middle. Going second is often better, because the opponent has to step onto objectives before you vow them.</p>
+
+  <h2>Enhancements (one, on a Deathwing model)</h2>
+  <p>These are the Inner Circle enhancements, in plain language. Costs change — check the app.</p>
+  <table>
+    <tr><th>Enhancement</th><th>Who</th><th>What it does for you</th></tr>
+    <tr><td>Champion of the Deathwing</td><td>Deathwing model</td><td>Bearer’s melee gets Lethal Hits. On a vowed objective, their melee crits on 5+.</td></tr>
+    <tr><td>Deathwing Assault</td><td>Deathwing with Deep Strike</td><td>That unit may Deep Strike in your first, second, or third Movement phase even if a mission would stop it. Strong on a Terminator brick.</td></tr>
+    <tr><td>Eye of the Unseen</td><td>Deathwing model</td><td>When you spend a stratagem on their unit, you may refund CP on a dice roll (easier if they are on a vowed objective).</td></tr>
+    <tr><td>Singular Will</td><td>Deathwing model</td><td>That unit piles in and consolidates an extra 3". Useful on Knights who must wrap a model on an objective.</td></tr>
+  </table>
+  <p><strong>Reaper recommendation at 1000 points:</strong> put <em>Champion of the Deathwing</em> or <em>Deathwing Assault</em> on Codicier Seraphel (Librarian in Terminator armour) or a Captain in Terminator armour joined to Knights or shooting Terminators. Do not put these on the Jump Captain; he is not Deathwing.</p>
+
+  <h2>Stratagems you will actually use</h2>
+  <p>All of these are Inner Circle Task Force stratagems. Confirm CP cost and exact timing on the official cards. Typical cost is 1 CP. Use the official names when you play.</p>
+  <table>
+    <tr><th>Name</th><th>When you think of it</th></tr>
+    <tr><td>Armour of Contempt</td><td>Someone shoots or fights your 2+ armour. Make their AP worse by 1. Your everyday save stratagem.</td></tr>
+    <tr><td>Unmatched Fortitude</td><td>High-Strength guns into Deathwing infantry. −1 to wound if the attack’s Strength is greater than your Toughness. Knights become disgusting to shift.</td></tr>
+    <tr><td>Martial Mastery</td><td>Fight phase, before that unit fights. Re-roll wound rolls of 1, or all wound rolls if you are on a vowed objective. Use on Knights or the First Cut when it matters.</td></tr>
+    <tr><td>Duty Unto Death</td><td>They charged you. Dying models may still fight on a 4+ (easier on a vowed objective). Punishes people for meleeing your Terminators.</td></tr>
+    <tr><td>Relic Teleportarium</td><td>A Deathwing unit arriving from Deep Strike this phase can set up closer than usual (current card: more than 6" from enemies) but cannot charge this turn. Steal a backfield objective with Terminators or even First Cut. Confirm the inches on the current card.</td></tr>
+    <tr><td>Wrath of the Lion</td><td>After a Deathwing infantry unit charges. Mortal wounds on the enemy, better if they are on a vowed objective. A few extra wounds into a tough brick.</td></tr>
+  </table>
+  <p>In Reaper language you can nickname them, but <strong>call the official name when you spend the CP</strong> so your opponent can look it up.</p>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter IX</p>
+  <h1>The Silent Concord on the table</h1>
+  <p>This is the second legal extra. It is optional. It is how the Grey Knights duty appears without breaking army construction.</p>
+  <h2>Assigned Agents</h2>
+  <p>If every model in your army has the Imperium keyword (yours will), you may include Agents of the Imperium units even though your faction is Dark Angels. Limits depend on battle size. For a typical Incursion / 1000-point game that is:</p>
+  <ul>
+    <li>Up to <strong>1 Retinue</strong> unit</li>
+    <li>Up to <strong>1 Character</strong> unit</li>
+    <li>Up to <strong>1 Requisitioned</strong> unit</li>
+  </ul>
+  <p>A <strong>Grey Knights Terminator Squad</strong> is a Requisitioned Agents unit in this system. That is the Concord made visible: one silver squad, not a Grey Knights army.</p>
+  <p>You may also see Inquisitors (Ordo Malleus flavour) as the Character slot. An Assassin (Callidus is a common competitive pick) is a different kind of extra and is legal for many Imperial lists, but it is less on-theme than Grey Knight Terminators.</p>
+  <div class="panel">
+    <h3>When to bring them</h3>
+    <p><strong>Narrative / theme games:</strong> yes. One Grey Knights Terminator squad is the Closed Gate arriving to finish a breach you started.</p>
+    <p><strong>Competitive 1000 points:</strong> often no. Those points are usually better as a second First Cut squad, a Ballistus, or more Knights. The Concord is still “legal extra tech,” not a requirement.</p>
+    <p><strong>2000 points:</strong> much easier to include as a deep-striking hammer that does not need your Deathwing stratagems.</p>
+  </div>
+  <p>Grey Knight Terminators in your list do <strong>not</strong> gain Deathwing, do not use Inner Circle stratagems, and do not get Vowed Target. They are a separate blade. That matches the lore: they are not Reapers.</p>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter X</p>
+  <h1>The 1000-point harvest</h1>
+  <p>Points below are a <strong>shape</strong> from recent Inner Circle lists (Knights around the mid-200s for five, Deathwing Terminators around 165 for five, Vanguard Veterans with jump packs around 105 for five, Ballistus around 150, characters and enhancements on top). <strong>Build the list in the official app and make it add to 1000.</strong></p>
+
+  <h2>List A — The Harvest (recommended)</h2>
+  <p>Pure Fallen Reapers. This is the list that matches the idea: Terminators, matching scythe veterans, Inner Circle.</p>
+  <table>
+    <tr><th>Your name</th><th>Official unit</th><th>Role</th></tr>
+    <tr><td>Harvester-Captain Morvain</td><td>Captain with Jump Pack (Warlord)</td><td>Leads one First Cut. Relic scythe.</td></tr>
+    <tr><td>Codicier Seraphel</td><td>Librarian in Terminator armour + a Deathwing enhancement if points remain</td><td>Joins Knights or shooting Terminators. Concord psyker.</td></tr>
+    <tr><td>Pale Circle, first blade</td><td>Deathwing Knights (5)</td><td>The scary unit. Centre objective. Do not die.</td></tr>
+    <tr><td>Pale Circle, long harvest</td><td>Deathwing Terminator Squad (5) with cyclone or assault cannon</td><td>Guns + teleport. Second brick.</td></tr>
+    <tr><td>First Cut, squad I</td><td>Vanguard Veterans with Jump Packs (5), all scythes</td><td>Matching scythe veterans.</td></tr>
+    <tr><td>First Cut, squad II</td><td>Vanguard Veterans with Jump Packs (5), all scythes</td><td>Second harvest. Objectives / charge.</td></tr>
+    <tr><td>Spire-Warden</td><td>Ballistus Dreadnought</td><td>Anti-tank. Deathwing keyword as a Dreadnought.</td></tr>
+  </table>
+  <p>If the app total is over 1000, drop the second First Cut to a single squad of 5 or 10, or drop the Librarian and run the Jump Captain alone. If you are under, add Champion of the Deathwing or Deathwing Assault.</p>
+
+  <h2>List B — The Concord (theme)</h2>
+  <p>Swap the Ballistus (or the second veteran squad) for a Grey Knights Terminator Squad as Assigned Agents, Requisitioned. Use this when you want the silver brotherhood on the table. Tell your opponent they are Agents, not a second army faction.</p>
+
+  <h2>What not to take at 1000</h2>
+  <ul>
+    <li>The Lion — he can eat too much of a small game and he is a Dark Angels epic hero, not a successor character.</li>
+    <li>A Land Raider — excellent later; it is a huge bite of 1000 points.</li>
+    <li>A second Marine chapter’s units.</li>
+    <li>Death Guard scythe Terminators “because they have scythes.” Illegal and confusing.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="kicker">Chapter XI</p>
+  <h1>Unit by unit</h1>
+  <p>Use the official datasheet for stats, weapons, and points. This is how the Reapers use each unit, and what to call it.</p>
+
+  <h3>Captain with Jump Pack — Harvester-Captain Morvain</h3>
+  <p>Leader of the First Cut. Model: jump pack, relic scythe, pistol. He is not Deathwing, so he does not take Inner Circle enhancements. He still makes the veteran squad hit harder and gives you a warlord who looks like the chapter. Charge with them. Keep him in the unit so he is not sniped off.</p>
+
+  <h3>Librarian in Terminator armour — Codicier Seraphel</h3>
+  <p>Deathwing. Psychic. This is the Concord in a Dark Angels datasheet: a Terminator-psyker who is still your faction. Attach him to Deathwing Knights or Deathwing Terminators. If you buy Deathwing Assault, this is a good bearer so a Terminator unit can arrive early. His lore: he knows when a hunt has become a warp-breach and when the Reapers must send the signal to Titan.</p>
+
+  <h3>Deathwing Knights (5) — Pale Circle</h3>
+  <p>The competitive heart of Dark Angels elite lists. Deep Strike, 2+ armour, invulnerable save, and a rule that reduces Damage taken (Inner Circle on their datasheet). They want the middle objective. Vow that objective. Charge what is sitting on it. Their maces or power weapons stay as on the datasheet; you may convert a knight-master’s relic to a scythe if you like, but this unit does not need scythes for the army identity. The First Cut already carries that.</p>
+
+  <h3>Deathwing Terminator Squad (5) — Pale Circle shooting blade</h3>
+  <p>Storm bolters plus one heavy weapon per five (assault cannon, heavy flamer, plasma cannon, or cyclone missile launcher). They teleport, shoot, and hold. Take a cyclone or assault cannon so you are not helpless at range. A Watcher in the Dark, if the datasheet still allows it, is worth it for the extra protection — check the current card.</p>
+
+  <h3>Vanguard Veterans with Jump Packs — the First Cut</h3>
+  <p>This is the matching scythe veteran unit. Every model: jump pack, pistol, scythe. List them with their official melee weapon. In Dark Angels they have the Deathwing keyword, so they gain +1 to wound into vowed objectives and they can use Inner Circle infantry stratagems. Their own unit rule typically makes their melee nastier on the turn they charge (Lethal Hits on the charge in recent datasheets). That is the harvest: drop, charge, cut. Two units of five are more flexible than one unit of ten at 1000 points. A ten-model unit is a single terrifying charge at higher points.</p>
+
+  <h3>Ballistus Dreadnought — Spire-Warden</h3>
+  <p>Your answer to tanks and monsters that would otherwise ignore T5 infantry. Sit it in cover with lines to the middle. It is Deathwing as a Dreadnought, so some stratagems that say Deathwing (not only Deathwing Infantry) can still find it — Duty Unto Death is the usual example. Confirm keywords on the card.</p>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter XII</p>
+  <h1>Turn-by-turn battle plan</h1>
+  <p>This is how a 1000-point Harvest game should feel. Missions differ; the habits do not.</p>
+  <h3>Before the game</h3>
+  <ul>
+    <li>Give the Chapter VI speech.</li>
+    <li>Show the app list.</li>
+    <li>Explain vowed objectives and that jump veterans are Deathwing in this army.</li>
+    <li>Ask if they are happy with scythes as veteran melee weapons. They should be.</li>
+  </ul>
+  <h3>Deployment</h3>
+  <ul>
+    <li>Ballistus on a home line with a lane to the centre or a likely vehicle path.</li>
+    <li>Keep at least one Terminator unit and both First Cut units in Deep Strike if the mission allows. Knights can also start on the board if you need a turn-one wall.</li>
+    <li>Do not spread out. You have few units. If three of them are in the wrong half, you lose the mission even if you win the fights.</li>
+  </ul>
+  <h3>Each of your Command phases</h3>
+  <ul>
+    <li>Pick Oath of Moment: usually the thing your Knights or veterans will actually fight this turn, or the one vehicle the Ballistus must kill.</li>
+  </ul>
+  <h3>Each of your Movement phases</h3>
+  <ul>
+    <li>Declare Vowed Target first. Aggressive Push onto the objectives you intend to fight over. If you already own the middle and they cannot easily take it, Defensive Footing on that one is fine.</li>
+    <li>Then move, Advance, or arrive from Deep Strike.</li>
+    <li>First Cut: land where they can charge something on a vowed objective, or sit on a far objective if you need points more than a heroic death.</li>
+    <li>Relic Teleportarium: drop a Deathwing unit closer to steal a backfield objective when you cannot charge anyway.</li>
+  </ul>
+  <h3>Shooting</h3>
+  <ul>
+    <li>Ballistus and Terminator heavy weapons into the Oath target if it is a vehicle/monster.</li>
+    <li>Storm bolters into whatever is on your vowed point so the charge is cleaner.</li>
+  </ul>
+  <h3>Charge and fight</h3>
+  <ul>
+    <li>Knights into the middle.</li>
+    <li>First Cut into the flank or into the same vowed fight if you need the extra cut.</li>
+    <li>Martial Mastery on the unit that must convert the wound rolls.</li>
+    <li>Wrath of the Lion if a few mortal wounds would finish a 3-wound elite brick.</li>
+  </ul>
+  <h3>Their turn</h3>
+  <ul>
+    <li>Armour of Contempt and Unmatched Fortitude are how Knights stay on the point.</li>
+    <li>Duty Unto Death if they charge you anyway.</li>
+  </ul>
+  <p>You will lose if you chase stray units into corners. You will win if the middle is vowed, the Knights are on it, and a First Cut squad is scoring or threatening a second point.</p>
+</section>
+
+<section>
+  <p class="kicker">Chapter XIII</p>
+  <h1>Shopping, building, painting</h1>
+  <h2>Buy in this order</h2>
+  <ol>
+    <li>Deathwing Knights — the army does not exist without them.</li>
+    <li>Deathwing Terminator Squad (or a Terminator box you will run as Deathwing Terminators).</li>
+    <li>Vanguard Veterans with Jump Packs, twice if you can. If that kit is scarce, Assault Intercessors with Jump Packs converted with scythes and veteran bits, played as Vanguard Veterans.</li>
+    <li>Captain with Jump Pack (or a jump Chaplain if you want a skull-helmed Harvester).</li>
+    <li>Librarian in Terminator armour.</li>
+    <li>Ballistus Dreadnought.</li>
+    <li>Optional later: Grey Knights Terminator Squad for Concord games; Land Raider Redeemer at 2000 points.</li>
+  </ol>
+  <h2>Building the First Cut</h2>
+  <p>Every model in a squad should match: same scythe pattern, white jump pack, salmon plate. Sergeant can have a slightly larger blade or a white tabard so you can see him. Pistol in the other hand keeps the datasheet honest.</p>
+  <h2>Painting salmon so it looks grim, not toy-like</h2>
+  <ul>
+    <li>Prime in a warm off-white or pale grey, not pure black (black makes salmon look dirty in every recess).</li>
+    <li>Build salmon from a muted coral; mix a little bone or grey in if it goes candy-pink.</li>
+    <li>Shade with a reddish brown or muted burgundy.</li>
+    <li>Highlight toward pale salmon, then a tiny bone edge.</li>
+    <li>White cloth: off-white, grey shade, white edge. Pure White Scar on a whole pad can look like undercoat. Weather it.</li>
+  </ul>
+</section>
+
+<section class="page-break">
+  <p class="kicker">Chapter XIV</p>
+  <h1>Quick reference</h1>
+  <div class="say">
+    <h3>One-page memory</h3>
+    <p><strong>I am:</strong> Fallen Reapers, Dark Angels successor, Inner Circle Task Force.</p>
+    <p><strong>I am not:</strong> Grey Knights, Death Guard, or a homemade faction with homemade rules.</p>
+    <p><strong>Scythes:</strong> First Cut = Vanguard Veterans with Jump Packs. Weapons = official veteran melee / power weapons.</p>
+    <p><strong>Each Command phase:</strong> Oath of Moment (re-roll hits vs one enemy unit).</p>
+    <p><strong>Each Movement phase, before moving:</strong> Vow objective(s). Deathwing infantry get +1 to wound into units on those points.</p>
+    <p><strong>Deathwing in this army includes:</strong> Terminators, Dreadnoughts, and the jump veterans.</p>
+    <p><strong>Jump Captain:</strong> not Deathwing. Enhancements go on the Terminator Librarian/Captain.</p>
+    <p><strong>Stratagems to remember:</strong> Armour of Contempt, Unmatched Fortitude, Martial Mastery, Relic Teleportarium, Duty Unto Death, Wrath of the Lion.</p>
+    <p><strong>Optional extra:</strong> one Grey Knights Terminator squad as Assigned Agents (Requisitioned) at 1000 points.</p>
+    <p><strong>Battle cry:</strong> The harvest is due.</p>
+  </div>
+
+  <h2>Named brothers (your characters, official datasheets)</h2>
+  <table>
+    <tr><th>Name</th><th>Use this datasheet</th></tr>
+    <tr><td>Grand Harvester Caelith Vorn</td><td>Captain in Terminator armour (later games)</td></tr>
+    <tr><td>Harvester-Captain Morvain</td><td>Captain with Jump Pack</td></tr>
+    <tr><td>Codicier Seraphel</td><td>Librarian in Terminator armour</td></tr>
+    <tr><td>The Pale Circle</td><td>Deathwing Knights / Deathwing Terminators</td></tr>
+    <tr><td>The First Cut</td><td>Vanguard Veterans with Jump Packs</td></tr>
+    <tr><td>Spire-Warden</td><td>Ballistus Dreadnought</td></tr>
+  </table>
+
+  <h2>If someone asks “what extra rule do they get?”</h2>
+  <p>Answer: <strong>None that I made up.</strong> They get Dark Angels Inner Circle: they vow the ground and wound it better, and their jump scythe-veterans count as Deathwing. That is the chapter on the table.</p>
+
+  <p class="footer-note">The Fallen Reapers Chapter Book · Unofficial fan supplement for Warhammer 40,000 · Not endorsed by Games Workshop · Always play the current official rules · The harvest is due.</p>
+</section>
+
+</body>
+</html>
